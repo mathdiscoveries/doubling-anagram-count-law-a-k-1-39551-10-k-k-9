@@ -1,0 +1,71 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "https://orcid.org/0000-0001-6221-9014"
+    }
+  ],
+  "title": "Doubling-Anagram Count Law",
+  "description": "Standalone Lean 4.35 + Mathlib formalization proving 2 of 2 compared theorems unconditionally (zero sorry in Solution.lean and the proved library while Challenge.lean intentionally holds 2 Palomar Comparator sorry placeholders, zero native_decide, zero external Lean barriers, standard axioms only). C0 includes the limit and its bounds. C2 gives the determinant. In base 10, let A(k) be the number of k-digit integers n with nonzero leading digit such that 2n is again a k-digit integer whose digits are a rearrangement of the digits of n. Then A(k) * k^(9/2) / 10^k tends to C = (2/5) (2 pi)^(-9/2) (1600000000000/8613)^(1/2) as k tends to infinity, with 1.39551 < C < 1.39552, and 8613/1600000000000 is the determinant of the long-run covariance matrix of the digit-count difference in the doubling carry chain. The result covers base 10 and the multiplier 2 only, and no rate of convergence is claimed. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/doubling-anagram-count-law-a-k-1-39551-10-k-k-9",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "number theory",
+    "digit anagrams",
+    "carry chains",
+    "local limit theorem",
+    "asymptotic enumeration"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/doubling-anagram-count-law-a-k-1-39551-10-k-k-9",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://oeis.org/A023086",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://oeis.org/A159827",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1511.02033",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2312.02056",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2411.10859",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2504.17158",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2505.11414",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.24033/bsmf.2594",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+}

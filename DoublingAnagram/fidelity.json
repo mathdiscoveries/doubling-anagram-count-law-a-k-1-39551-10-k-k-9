@@ -1,0 +1,144 @@
+{
+  "schema_version": 2,
+  "target": "DoublingAnagram",
+  "spec_module": "Challenge",
+  "discipline": "pure-math",
+  "spec_sha256": "5375d1ad48ef33e7d06afc8618abb52ed01149b6337cd4bb2142beca019a0339",
+  "sources_sha256": "2a6665a9f0ab87e7ccbc8b57f0575c0816f9a07528d0899bcf44b18fcb064ba1",
+  "open_problems": [],
+  "external_hypotheses": [],
+  "scope": {
+    "axiom_reports": 139,
+    "specification_definitions": 6,
+    "compared_theorems": 2,
+    "supporting": 0,
+    "note": "axiom_reports counts the 139 explicitly listed #print axioms queries in DoublingAnagram/Verify.lean, covering the 2 compared theorems (DoublingAnagram.anagramCount_asymptotic and DoublingAnagram.covMatrix_det) and 137 supporting library lemmas in the DoublingAnagram namespace (such as limitConstant_bounds), without claiming exhaustive checks of unqueried helpers."
+  },
+  "claims": [
+    {
+      "claim_id": "C0",
+      "informal_statement": "Claim C0 states that A(k) k^(9/2) / 10^k tends to C = (2/5) (2 pi)^(-9/2) (1600000000000/8613)^(1/2) as k tends to infinity and 1.39551 < C < 1.39552. This covers base 10 and multiplier 2 only. No rate of convergence is claimed.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "DoublingAnagram.anagramCount_asymptotic",
+      "lean_statement_sha256": "8b91053c9d24d590c302e3e1e40be3dbc4896dc9e0725e738e53992f1f626abe",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "C2",
+      "informal_statement": "Claim C2: the long-run 9x9 covariance matrix of the doubling carry chain has determinant 8613/1600000000000.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "DoublingAnagram.covMatrix_det",
+      "lean_statement_sha256": "a3eded4477763227a9d7d5047324f5841d1a3a5c12f12aed1386b74f341b1566",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "DoublingAnagram.anagramCount",
+      "kind": "nat_truncating_sub",
+      "justification": "10 ^ (k - 1) uses Nat truncating subtraction k - 1. For all k >= 1, k - 1 is exact subtraction, so Finset.Ico (10 ^ (k - 1)) (10 ^ k) is the exact set of k-digit base-10 integers [10^(k-1), 10^k). At k = 0, 0 - 1 = 0 produces Finset.Ico 1 1 = empty (anagramCount 0 = 0), which the informal claim ledger explicitly notes plays no role and which Filter.Tendsto ... Filter.atTop ignores."
+    },
+    {
+      "declaration": "DoublingAnagram.anagramCount_asymptotic",
+      "kind": "division_operator",
+      "justification": "Both divisions in anagramCount_asymptotic ((9 : Real) / 2 and ... / (10 : Real) ^ k) elaborate as HDiv.hDiv at Real with strictly positive denominators (2 and 10^k > 0 for all k : Nat), so neither Nat truncation nor division-by-zero junk values occur."
+    },
+    {
+      "declaration": "DoublingAnagram.carryOut",
+      "kind": "division_operator",
+      "justification": "d.val / 5 uses HDiv.hDiv at Nat with positive constant divisor 5 on d.val in {0, ..., 9}. Natural floor division is the exact intended mathematical operation floor(d / 5), returning 0 for d <= 4 and 1 for d >= 5, identically equal to floor((2d + a) / 10) for every incoming carry a in {0, 1}."
+    },
+    {
+      "declaration": "DoublingAnagram.covMatrix",
+      "kind": "division_operator",
+      "justification": "1 / 20 and 1 / 200 elaborate as HDiv.hDiv at Rat with nonzero constant denominators 20 and 200, representing the exact uniform probability weights 1/20 and 1/200 in Q without truncation or division by zero."
+    },
+    {
+      "declaration": "DoublingAnagram.covMatrix_det",
+      "kind": "division_operator",
+      "justification": "8613 / 1600000000000 elaborates as HDiv.hDiv at Rat with nonzero constant denominator 1600000000000, representing the exact rational number 8613 / 1600000000000 in Q."
+    },
+    {
+      "declaration": "DoublingAnagram.limitConstant",
+      "kind": "division_operator",
+      "justification": "All three divisions in limitConstant (2 / 5, (9 : Real) / 2, and 1600000000000 / 8613) elaborate as HDiv.hDiv at Real with strictly positive constant denominators (5, 2, 8613), avoiding both integer truncation and division by zero."
+    },
+    {
+      "declaration": "DoublingAnagram.limitConstant",
+      "kind": "junk_value_api",
+      "justification": "Real.sqrt (1600000000000 / 8613) invokes Real.sqrt, whose junk branch returns 0 on negative arguments. Here the radicand 1600000000000 / 8613 (~1.857657e8) is strictly positive, so Real.sqrt evaluates to its exact positive real square root."
+    },
+    {
+      "declaration": "DoublingAnagram.outDigit",
+      "kind": "modulo_operator",
+      "justification": "(2 * d.val + a.val) % 10 uses HMod.hMod at Nat with positive modulus 10 on the non-negative natural number 2 * d.val + a.val in {0, ..., 19}, computing the exact base-10 units digit (2d + a) mod 10 in {0, ..., 9}."
+    },
+    {
+      "declaration": "DoublingAnagram.step",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-scanner false positive (absent from the kernel footgun list in fidelity-packet.json): step returns Rat, so both indicator branches elaborate at type Rat and '-' is exact rational subtraction (HSub.hSub at Rat), not truncating Nat subtraction; it preserves -1 (also verified by Sanity.sanity_step_pos_consumed : step 0 7 7 = -1)."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "DoublingAnagram.anagramCount",
+      "discipline": "pure-math",
+      "canonical_reference": "A(k): count of k-digit base-10 integers n (10^(k-1) <= n < 10^k) such that 2n < 10^k and 2n has the same base-10 digit multiset as n (the informal claim ledger).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Matches A(k) identically for all k >= 1 via Finset.Ico, Nat.digits 10 (no leading/trailing zero ambiguity since n >= 1), and List.Perm. Base 10 and multiplier 2 are intrinsic to the problem statement (explicitly scoped in the informal claim ledger and the docstring); the convention anagramCount 0 = 0 is explicitly stated as irrelevant to the asymptotic claim."
+    },
+    {
+      "decl": "DoublingAnagram.limitConstant",
+      "discipline": "pure-math",
+      "canonical_reference": "C = (2/5) (2 pi)^(-9/2) sqrt(1600000000000 / 8613) in R (the informal claim ledger).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Exact real-valued constant matching the informal claim ledger and the local-CLT leading constant (4/10) (2 pi)^(-9/2) (det Sigma)^(-1/2), with strictly positive base 2*pi and radicand 1600000000000/8613 and all divisions in R."
+    },
+    {
+      "decl": "DoublingAnagram.carryOut",
+      "discipline": "pure-math",
+      "canonical_reference": "c(d) = floor(d / 5) in {0, 1}, outgoing carry when doubling base-10 digit d with any incoming carry a in {0, 1} (the informal claim ledger).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Exact Fin 10 -> Fin 2 map computing floor(d / 5) = floor((2d + a) / 10) for all d in {0, ..., 9} and a in {0, 1}."
+    },
+    {
+      "decl": "DoublingAnagram.outDigit",
+      "discipline": "pure-math",
+      "canonical_reference": "out(a, d) = (2d + a) mod 10 in {0, ..., 9}, output base-10 digit when doubling digit d with incoming carry a (the informal claim ledger).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Exact Fin 2 -> Fin 10 -> Fin 10 map computing (2*d + a) mod 10 in Nat before wrapping into Fin 10."
+    },
+    {
+      "decl": "DoublingAnagram.step",
+      "discipline": "pure-math",
+      "canonical_reference": "X(a, d)_v = [out(a, d) = v] - [d = v] in {-1, 0, 1} subset Q for v in {0, ..., 8} (the informal claim ledger).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Exact rational digit-count difference projected onto the 9 independent coordinates {0, ..., 8} (digit 9 is determined by the zero-sum constraint); exact Rat subtraction preserves -1 and has mean 0 under uniform (a, d)."
+    },
+    {
+      "decl": "DoublingAnagram.covMatrix",
+      "discipline": "pure-math",
+      "canonical_reference": "Sigma = Gamma_0 + Gamma_1 + Gamma_1^T in Q^(9 x 9), long-run covariance matrix of the stationary 1-dependent doubling carry chain (the informal claim ledger).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Exact rational 9x9 matrix matching Gamma_0 + Gamma_1 + Gamma_1^T entrywise; since step has mean 0 and non-adjacent positions are independent (lag >= 2 covariances vanish identically), this equals the full long-run covariance sum_{m in Z} Gamma_m."
+    }
+  ]
+}

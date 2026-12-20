@@ -1,0 +1,112 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Doubling-Anagram Count Law"
+  description: "Let A(k) count positive k-digit integers n for which 2n has the same decimal digits as n, with the same multiplicities and no leading zeros in either expansion. We prove that A(k)k^{9/2}/10^k tends to C=(2/5)(2π)^{-9/2}sqrt(1600000000000/8613), where 1.39551<C<1.39552. The outgoing carry depends only on the digit being doubled. Consequently, the change in digit counts at one position is independent of changes two or more positions away under uniform input. We compute the determinant of the resulting nine-dimensional covariance matrix and bound a two-state Fourier operator throughout the frequency box. Four admissible leading digits account for the factor 2/5. The result concerns base ten and multiplier two only. We give no rate of convergence. Pure-kernel Lean 4.35 proves 2 of 2 compared theorems unconditionally. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page and archive: https://mathdiscoveries.org/results/doubling-anagram-count-law-a-k-1-39551-10-k-k-9"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.NT", "math.PR", "math.CO"]
+  msc2020: ["11A63", "60F05", "05A16"]
+
+sources:
+  - title: "An Asymptotic Count for Decimal Doubling Anagrams"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/doubling-anagram-count-law-a-k-1-39551-10-k-k-9"
+    type: paper
+    location: "https://mathdiscoveries.org/results/doubling-anagram-count-law-a-k-1-39551-10-k-k-9"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion research finding. Pure-kernel Lean 4.35 proves 2 of 2 compared theorems (C0 and C2) unconditionally with zero external Lean barriers. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Numbers k such that k and 2*k are anagrams."
+    type: other
+    id: "https://oeis.org/A023086"
+    relationship: background
+    note: "Lists solutions including zero. Here both integers are positive."
+  - title: "a(n) = number of n-digit terms in A023086."
+    type: other
+    authors: ["Zak Seidov"]
+    id: "https://oeis.org/A159827"
+    relationship: background
+    note: "Seidov (2009). Counts by length through eleven digits, including zero at length one."
+  - title: "A Multigraph Characterization of Permutiple Strings"
+    authors: ["Benjamin V. Holt"]
+    type: paper
+    id: "https://arxiv.org/abs/2505.11414"
+    relationship: background
+    note: "Carry states and digit pair labels for permutiples."
+  - title: "On Permutiples Having a Fixed Set of Digits"
+    authors: ["Benjamin V. Holt"]
+    type: paper
+    id: "https://arxiv.org/abs/1511.02033"
+    relationship: background
+    note: "Digit-preserving multiplication structure for fixed digit sets (abstract screened in prior-work search)."
+  - title: "A Method for Finding All Permutiples with a Fixed Set of Digits from a Single Known Example"
+    authors: ["Benjamin V. Holt"]
+    type: paper
+    id: "https://arxiv.org/abs/2312.02056"
+    relationship: background
+    note: "Constructive enumeration of permutiples from a known example (abstract screened in prior-work search)."
+  - title: "Finding Permutiples of a Known Base and Multiplier"
+    authors: ["Benjamin V. Holt"]
+    type: paper
+    id: "https://arxiv.org/abs/2411.10859"
+    relationship: background
+    note: "Constructive methods for permutiples of a fixed base and multiplier (abstract screened in prior-work search)."
+  - title: "Utilizing Symmetry in Finding New Permutiples from Known Examples"
+    authors: ["Benjamin V. Holt"]
+    type: paper
+    id: "https://arxiv.org/abs/2504.17158"
+    relationship: background
+    note: "Graph-theoretic and finite-state constructions for permutiples (abstract screened in prior-work search)."
+  - title: "The Nagaev-Guivarc'h method via the Keller-Liverani theorem"
+    authors: ["Loïc Hervé", "Françoise Pène"]
+    type: paper
+    id: "https://doi.org/10.24033/bsmf.2594"
+    relationship: background
+    note: "Hervé and Pène (2010). Fourier kernels and local limits for Markov chains. The lattice argument here is direct."
+
+related_formalizations: []
+
+status:
+  scope: "Lean 4.35 + Mathlib formalization proving 2 of 2 compared theorems in comparator.json unconditionally with zero external Lean barriers. DoublingAnagram/Verify.lean checks axioms on 139 explicitly listed theorems and lemmas in DoublingAnagram, including both compared theorems and the supporting lemma limitConstant_bounds. DoublingAnagram/Sanity.lean provides 15 standalone positive and negative tests covering all specification definitions, and both compared theorems are closed propositions with no hypotheses. Solution.lean and the proved library use zero sorry, zero native_decide, and standard axioms {propext, Classical.choice, Quot.sound} only, while Challenge.lean holds the 2 intentional Palomar Comparator sorry placeholders."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with Lean 4.35.0 kernel checking (lake build and DoublingAnagram/Verify.lean axiom checks on Solution.lean and the proved library, while Challenge.lean holds Palomar Comparator sorry placeholders; mechanical Palomar Comparator verification runs in the Palomar submission pipeline after submission); raw prompt and session transcripts are unrecorded in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud build VM"
+      prompting_notes: "Statement-first pure-kernel Lean 4.35 + Mathlib formalization; raw prompt transcripts and session logs are not archived in this repository."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author handled problem selection, workflow operation, and release curation without manually authoring or refereeing the proofs; AI systems handled Lean 4 formalization and automated statement-fidelity checking documented in DoublingAnagram/fidelity.json, while the Lean 4.35.0 kernel (via lake build and DoublingAnagram/Verify.lean) performed mechanical proof checking (with Palomar Comparator verification running after submission). Raw prompt and session transcripts are unrecorded in this archive. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None. 2 of 2 compared theorems (C0 and C2) are proved unconditionally in pure-kernel Lean 4.35 with zero external Lean barriers."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "An automated statement-fidelity assessment examines both compared formal theorem statements, all project-local specification definitions in Challenge.lean, and the Sanity.lean tests (15 standalone affirmative and negative definition tests), mapping and comparing the formal statements against the companion informal mathematical statements in DoublingAnagram/fidelity.json. Mechanically, the Lean 4.35.0 kernel (lake build and DoublingAnagram/Verify.lean covering 139 explicitly listed theorems and lemmas, including both compared theorems) verifies zero sorry in Solution.lean and the proved library, zero native_decide, and standard axioms only. Mechanical Palomar Comparator verification and automated editorial review run in the Palomar submission pipeline after submission. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "DoublingAnagram"
+  theorems:
+    - name: "anagramCount_asymptotic"
+      informal: "Claim C0 states that A(k) k^(9/2) / 10^k tends to C = (2/5) (2 pi)^(-9/2) (1600000000000/8613)^(1/2) as k tends to infinity and 1.39551 < C < 1.39552. This covers base 10 and multiplier 2 only. No rate of convergence is claimed."
+    - name: "covMatrix_det"
+      informal: "Claim C2: the long-run 9x9 covariance matrix of the doubling carry chain has determinant 8613/1600000000000."

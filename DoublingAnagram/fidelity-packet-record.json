@@ -1,0 +1,90 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "5375d1ad48ef33e7d06afc8618abb52ed01149b6337cd4bb2142beca019a0339",
+    "lake-manifest.json": "be76cbb2db17f3d7a8c70b767cbb304f5e49212b2641e260e75519809f64122a",
+    "lakefile.toml": "1b77d554fded49cdc21a62f01aaa681ef5efbd8c667ac0bfdd3a342f1bb0251a",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "25979df3bb4c6bc57443e613064795904faab87282eec2e3e2bf68301408e37d",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "DoublingAnagram.anagramCount",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "DoublingAnagram.anagramCount_asymptotic",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "DoublingAnagram.carryOut",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "DoublingAnagram.covMatrix",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "DoublingAnagram.covMatrix_det",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "DoublingAnagram.limitConstant",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "DoublingAnagram.limitConstant",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "DoublingAnagram.outDigit",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      }
+    ],
+    "nonvacuity": {
+      "DoublingAnagram.anagramCount_asymptotic": "True",
+      "DoublingAnagram.covMatrix_det": "True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "DoublingAnagram.anagramCount_asymptotic": "8b91053c9d24d590c302e3e1e40be3dbc4896dc9e0725e738e53992f1f626abe",
+      "DoublingAnagram.covMatrix_det": "a3eded4477763227a9d7d5047324f5841d1a3a5c12f12aed1386b74f341b1566"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "DoublingAnagram"
+}

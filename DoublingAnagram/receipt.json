@@ -1,0 +1,1887 @@
+{
+  "status": "PASS",
+  "verify_file": "DoublingAnagram/Verify.lean",
+  "print_axioms_statements": 139,
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 23,
+      "kind": "nat_truncating_sub",
+      "declaration": "DoublingAnagram.anagramCount",
+      "snippet": "((Finset.Ico (10 ^ (k - 1)) (10 ^ k)).filter fun n =>",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 57,
+      "kind": "division_operator",
+      "declaration": "DoublingAnagram.anagramCount_asymptotic",
+      "snippet": "(fun k : ℕ => (anagramCount k : ℝ) * (k : ℝ) ^ ((9 : ℝ) / 2) / (10 : ℝ) ^ k)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 31,
+      "kind": "division_operator",
+      "declaration": "DoublingAnagram.carryOut",
+      "snippet": "def carryOut (d : Fin 10) : Fin 2 := ⟨d.val / 5, Nat.div_lt_of_lt_mul d.isLt⟩",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 49,
+      "kind": "division_operator",
+      "declaration": "DoublingAnagram.covMatrix",
+      "snippet": "1 / 20 * ∑ a : Fin 2, ∑ d : Fin 10, step a d i * step a d j +",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 65,
+      "kind": "division_operator",
+      "declaration": "DoublingAnagram.covMatrix_det",
+      "snippet": "theorem covMatrix_det : covMatrix.det = 8613 / 1600000000000",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 28,
+      "kind": "division_operator",
+      "declaration": "DoublingAnagram.limitConstant",
+      "snippet": "2 / 5 * (2 * Real.pi) ^ (-((9 : ℝ) / 2)) * Real.sqrt (1600000000000 / 8613)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 28,
+      "kind": "junk_value_api",
+      "declaration": "DoublingAnagram.limitConstant",
+      "api": "Real.sqrt",
+      "snippet": "2 / 5 * (2 * Real.pi) ^ (-((9 : ℝ) / 2)) * Real.sqrt (1600000000000 / 8613)",
+      "details": [
+        "Real.sqrt"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "DoublingAnagram.outDigit",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 40,
+      "kind": "nat_truncating_sub",
+      "declaration": "DoublingAnagram.step",
+      "snippet": "(if (outDigit a d).val = v.val then 1 else 0) - (if d.val = v.val then 1 else 0)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 2,
+    "exact_lean_claims": 2,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 2,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "target": "DoublingAnagram",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "DoublingAnagram/Sanity.lean",
+  "source_files": 11,
+  "sources_sha256": "2a6665a9f0ab87e7ccbc8b57f0575c0816f9a07528d0899bcf44b18fcb064ba1",
+  "per_file_sha256": {
+    "DoublingAnagram.lean": "9b94ad52b0b1d7625827f3136e728b7f87d5ed4c74d421391eb2fe734196f62d",
+    "DoublingAnagram/Chain.lean": "b6b6d77d15c9a788b25f62e9d37e9244352f9050ab5906960276c6e7ebe11c6b",
+    "DoublingAnagram/Decay.lean": "ce1902b948295274dbf1e120dabe2187271e69a4f9a43b72c05174da87b27244",
+    "DoublingAnagram/Defs.lean": "8faf4ac88dc28221b5870be908bf08e76a290c78b4dfc326158881bab9d43279",
+    "DoublingAnagram/Digits.lean": "ae30381783735d2ed0e3dc30757eca3e1293b2416742dffacfbf5786130b970a",
+    "DoublingAnagram/Fourier.lean": "ad2ec510672465ebfcdf416e4d4cb7d627bd80962d827758ae2a650aea1a6fb7",
+    "DoublingAnagram/Gauss.lean": "f4ccd9bc29360ea65eba76b08970fc42ca08cf294b05bbad62b79d13d37fcdcc",
+    "DoublingAnagram/Local.lean": "15adb74269a1f4985fddcfcae0619e23043e37f8cebdf4a75587631d7450b077",
+    "DoublingAnagram/Main.lean": "46212ca70e639d8aec05df42847f33072fa92fbedd6feffe8e4fd36e698c3b29",
+    "DoublingAnagram/Sanity.lean": "76e8fd48ba8399c2a0d9fbe5e67de47b8b8bd05032cf21170e7ead73af8f4a14",
+    "DoublingAnagram/Verify.lean": "72dad413fa0194ab1c11d8b3d693b4fe88cc7c5a123083b2172b3ad6816fd644"
+  },
+  "inputs_sha256": {
+    "DoublingAnagram/Verify.lean": "72dad413fa0194ab1c11d8b3d693b4fe88cc7c5a123083b2172b3ad6816fd644",
+    "DoublingAnagram.lean": "9b94ad52b0b1d7625827f3136e728b7f87d5ed4c74d421391eb2fe734196f62d",
+    "DoublingAnagram/Chain.lean": "b6b6d77d15c9a788b25f62e9d37e9244352f9050ab5906960276c6e7ebe11c6b",
+    "DoublingAnagram/Decay.lean": "ce1902b948295274dbf1e120dabe2187271e69a4f9a43b72c05174da87b27244",
+    "DoublingAnagram/Defs.lean": "8faf4ac88dc28221b5870be908bf08e76a290c78b4dfc326158881bab9d43279",
+    "DoublingAnagram/Digits.lean": "ae30381783735d2ed0e3dc30757eca3e1293b2416742dffacfbf5786130b970a",
+    "DoublingAnagram/Fourier.lean": "ad2ec510672465ebfcdf416e4d4cb7d627bd80962d827758ae2a650aea1a6fb7",
+    "DoublingAnagram/Gauss.lean": "f4ccd9bc29360ea65eba76b08970fc42ca08cf294b05bbad62b79d13d37fcdcc",
+    "DoublingAnagram/Local.lean": "15adb74269a1f4985fddcfcae0619e23043e37f8cebdf4a75587631d7450b077",
+    "DoublingAnagram/Main.lean": "46212ca70e639d8aec05df42847f33072fa92fbedd6feffe8e4fd36e698c3b29",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "be76cbb2db17f3d7a8c70b767cbb304f5e49212b2641e260e75519809f64122a"
+  },
+  "per_file_code_signatures": {
+    "DoublingAnagram.lean": {
+      "code_sha256": "822940ebd1f45b74e6b9fb140a43380f372dee428e65968ed957e599967ba5ad",
+      "code_lines": 9,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DoublingAnagram/Chain.lean": {
+      "code_sha256": "0c3cd5c9e5e495a003201e78a33be695a9548bbded0b09c5e46047025b19eb36",
+      "code_lines": 85,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DoublingAnagram/Decay.lean": {
+      "code_sha256": "11b4618dc7c07a225f3f72e105a0eaa55eaa56a402eb73adfa0ff19febfa4fb0",
+      "code_lines": 345,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "mod_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "mod_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "mod_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "mod_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "mod_doc"
+        ],
+        [
+          161,
+          false,
+          "decl_doc"
+        ],
+        [
+          162,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          174,
+          false,
+          "decl_doc"
+        ],
+        [
+          180,
+          false,
+          "decl_doc"
+        ],
+        [
+          187,
+          false,
+          "decl_doc"
+        ],
+        [
+          194,
+          false,
+          "decl_doc"
+        ],
+        [
+          205,
+          false,
+          "mod_doc"
+        ],
+        [
+          205,
+          false,
+          "decl_doc"
+        ],
+        [
+          211,
+          false,
+          "decl_doc"
+        ],
+        [
+          215,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          223,
+          false,
+          "decl_doc"
+        ],
+        [
+          228,
+          false,
+          "decl_doc"
+        ],
+        [
+          242,
+          false,
+          "decl_doc"
+        ],
+        [
+          294,
+          false,
+          "decl_doc"
+        ],
+        [
+          317,
+          false,
+          "decl_doc"
+        ],
+        [
+          324,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DoublingAnagram/Defs.lean": {
+      "code_sha256": "36e66818c27aee4a908a1191eeda8cd3b9439f4f4497c963c03c9ef73bd40a22",
+      "code_lines": 23,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DoublingAnagram/Digits.lean": {
+      "code_sha256": "15b7856b851ca094e868655384c6cff2632339d7996da34c3855dd93b5b781ee",
+      "code_lines": 120,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DoublingAnagram/Fourier.lean": {
+      "code_sha256": "a229f91eb5601c8063a560ad9e5b2c60477417b0b0112715731edd8cdaa00c0e",
+      "code_lines": 178,
+      "doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DoublingAnagram/Gauss.lean": {
+      "code_sha256": "de40a16958733964e9254fa0f6dbf520e1c77cf05aee41896d81434f70363d45",
+      "code_lines": 196,
+      "doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          154,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          177,
+          false,
+          "decl_doc"
+        ],
+        [
+          180,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DoublingAnagram/Local.lean": {
+      "code_sha256": "de039dbeef175f85dcbfab2695d0114768a58043890e9615ba846232b912db78",
+      "code_lines": 528,
+      "doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "mod_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ],
+        [
+          259,
+          false,
+          "decl_doc"
+        ],
+        [
+          266,
+          false,
+          "decl_doc"
+        ],
+        [
+          341,
+          false,
+          "decl_doc"
+        ],
+        [
+          381,
+          false,
+          "decl_doc"
+        ],
+        [
+          386,
+          false,
+          "decl_doc"
+        ],
+        [
+          391,
+          false,
+          "decl_doc"
+        ],
+        [
+          411,
+          false,
+          "decl_doc"
+        ],
+        [
+          465,
+          false,
+          "mod_doc"
+        ],
+        [
+          481,
+          false,
+          "decl_doc"
+        ],
+        [
+          486,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DoublingAnagram/Main.lean": {
+      "code_sha256": "b0e43766f751e8e4616ef0d5950658aaef4d94ef8ac4b24e28ae13b6b6b77f75",
+      "code_lines": 176,
+      "doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DoublingAnagram/Sanity.lean": {
+      "code_sha256": "75c848a06e30c7a112e1a34eef11d06ba0b4f9316151d864afb28e4c339745e7",
+      "code_lines": 33,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "mod_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DoublingAnagram/Verify.lean": {
+      "code_sha256": "1b21c3748b447074347d17adfc9a0895bcf9b94d6d9d9e7f94975b38738423a3",
+      "code_lines": 141,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "be76cbb2db17f3d7a8c70b767cbb304f5e49212b2641e260e75519809f64122a",
+    "lakefile.toml": "1b77d554fded49cdc21a62f01aaa681ef5efbd8c667ac0bfdd3a342f1bb0251a"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "DoublingAnagram.Sanity.sanity_covMatrix_pos_offdiag",
+      "DoublingAnagram.Sanity.sanity_anagramCount_neg",
+      "DoublingAnagram.Sanity.sanity_covMatrix_pos",
+      "DoublingAnagram.Sanity.sanity_limitConstant_pos",
+      "DoublingAnagram.Sanity.sanity_limitConstant_neg",
+      "DoublingAnagram.Sanity.sanity_carryOut_neg",
+      "DoublingAnagram.Sanity.sanity_step_neg",
+      "DoublingAnagram.Sanity.sanity_step_pos",
+      "DoublingAnagram.Sanity.sanity_carryOut_pos",
+      "DoublingAnagram.Sanity.sanity_outDigit_neg",
+      "DoublingAnagram.Sanity.sanity_covMatrix_neg",
+      "DoublingAnagram.Sanity.sanity_outDigit_pos",
+      "DoublingAnagram.Sanity.sanity_step_pos_consumed",
+      "DoublingAnagram.Sanity.sanity_anagramCount_pos",
+      "DoublingAnagram.Sanity.sanity_anagramCount_pos_six"
+    ],
+    "nonvacuous_witnesses": 0,
+    "positive_tests": 9,
+    "negative_tests": 6,
+    "errors": []
+  },
+  "declarations_verified": 139,
+  "axioms_stdout_sha256": "5e395fa231c2f7bcd2d1b0e79fb9324e28fa8ef9ba5784feb2c4aa7706e9588c",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "DoublingAnagram.abs_avg_le": "∀ (f : Fin 10 → Real) (c : Real),   (∀ (d : Fin 10), Real.instLE.le (abs (f d)) c) →     Real.instLE.le (abs (instHMul.hMul (1 / 10) (Finset.univ.sum fun d => f d))) c",
+      "DoublingAnagram.abs_corr_le": "∀ {t : Fin 9 → Real} {u : Real},   (∀ (a : Fin 2) (d : Fin 10), Real.instLE.le (abs (DoublingAnagram.theta t a d)) u) →     ∀ (a : Fin 2), Real.instLE.le (abs (DoublingAnagram.corr t a)) (instHMul.hMul (3 / 2) (instHPow.hPow u 2))",
+      "DoublingAnagram.abs_ell_le": "∀ {t : Fin 9 → Real} {u : Real},   (∀ (a : Fin 2) (d : Fin 10), Real.instLE.le (abs (DoublingAnagram.theta t a d)) u) →     ∀ (a : Fin 2), Real.instLE.le (abs (DoublingAnagram.ell t a)) u",
+      "DoublingAnagram.abs_lam_le": "∀ {t : Fin 9 → Real} {u : Real},   (∀ (a : Fin 2) (d : Fin 10), Real.instLE.le (abs (DoublingAnagram.theta t a d)) u) →     Real.instLE.le u 1 →       Real.instLE.le 0 (instHAdd.hAdd (DoublingAnagram.sv t 0) (DoublingAnagram.sv t 1)) →         Real.instLE.le (abs (DoublingAnagram.lam t)) 1",
+      "DoublingAnagram.abs_step_le": "∀ (a : Fin 2) (d : Fin 10) (v : Fin 9), Real.instLE.le (abs (DoublingAnagram.step a d v).cast) 1",
+      "DoublingAnagram.abs_sv_le": "∀ {t : Fin 9 → Real} {u : Real},   (∀ (a : Fin 2) (d : Fin 10), Real.instLE.le (abs (DoublingAnagram.theta t a d)) u) →     ∀ (a : Fin 2), Real.instLE.le (abs (DoublingAnagram.sv t a)) (instHMul.hMul (3 / 2) (instHPow.hPow u 2))",
+      "DoublingAnagram.abs_theta_le": "∀ (t : Fin 9 → Real) (a : Fin 2) (d : Fin 10),   Real.instLE.le (abs (DoublingAnagram.theta t a d)) (Finset.univ.sum fun v => abs (t v))",
+      "DoublingAnagram.aestronglyMeasurable_scaled": "∀ (k : Nat), MeasureTheory.AEStronglyMeasurable (DoublingAnagram.scaled k) MeasureTheory.MeasureSpace.pi.volume",
+      "DoublingAnagram.anagramCount_asymptotic": "And   (Filter.Tendsto     (fun k =>       instHDiv.hDiv (instHMul.hMul (DoublingAnagram.anagramCount k).cast (instHPow.hPow k.cast (9 / 2)))         (instHPow.hPow 10 k))     Filter.atTop (nhds DoublingAnagram.limitConstant))   (And (Real.instLT.lt 1.39551 DoublingAnagram.limitConstant) (Real.instLT.lt DoublingAnagram.limitConstant 1.39552))",
+      "DoublingAnagram.anagramCount_eq_card": "∀ (k : Nat),   Eq (DoublingAnagram.anagramCount (instHAdd.hAdd k 1))     (Finset.filter (fun n => ∀ (v : Fin 9), Eq (DoublingAnagram.countDiff (instHAdd.hAdd k 1) 0 n v.val) 0)         (Finset.Ico (instHPow.hPow 10 k) (instHMul.hMul 5 (instHPow.hPow 10 k)))).card",
+      "DoublingAnagram.anagramCount_eq_integral": "∀ (k : Nat),   Eq (DoublingAnagram.anagramCount (instHAdd.hAdd k 1)).cast     (instHMul.hMul       (instHDiv.hDiv (instHPow.hPow 10 (instHAdd.hAdd k 1))         (instHPow.hPow (instHMul.hMul 2 (Complex.ofReal Real.pi)) 9))       (MeasureTheory.integral (MeasureTheory.MeasureSpace.pi.volume.restrict DoublingAnagram.box) fun t =>         DoublingAnagram.chain t k 0))",
+      "DoublingAnagram.bilin_swap": "∀ {X : Type u_1} [inst : Fintype X] (p q : X → Fin 9 → Real) (t : Fin 9 → Real),   Eq     (Finset.univ.sum fun i =>       Finset.univ.sum fun j =>         instHMul.hMul (instHMul.hMul (Finset.univ.sum fun x => instHMul.hMul (p x i) (q x j)) (t i)) (t j))     (Finset.univ.sum fun x =>       instHMul.hMul (Finset.univ.sum fun i => instHMul.hMul (t i) (p x i))         (Finset.univ.sum fun j => instHMul.hMul (t j) (q x j)))",
+      "DoublingAnagram.carryOut_values": "And (Eq (DoublingAnagram.carryOut 0) 0)   (And (Eq (DoublingAnagram.carryOut 1) 0)     (And (Eq (DoublingAnagram.carryOut 2) 0)       (And (Eq (DoublingAnagram.carryOut 3) 0)         (And (Eq (DoublingAnagram.carryOut 4) 0)           (And (Eq (DoublingAnagram.carryOut 5) 1)             (And (Eq (DoublingAnagram.carryOut 6) 1)               (And (Eq (DoublingAnagram.carryOut 7) 1)                 (And (Eq (DoublingAnagram.carryOut 8) 1) (Eq (DoublingAnagram.carryOut 9) 1)))))))))",
+      "DoublingAnagram.chainEnergy_chain_le": "∀ (t : Fin 9 → Real) (k : Nat),   Real.instLE.le (DoublingAnagram.chainEnergy (DoublingAnagram.chain t k)) (instHPow.hPow (DoublingAnagram.rate t) k)",
+      "DoublingAnagram.chainEnergy_initVec_le": "∀ (t : Fin 9 → Real), Real.instLE.le (DoublingAnagram.chainEnergy (DoublingAnagram.initVec t)) 1",
+      "DoublingAnagram.chainEnergy_transfer_le": "∀ (t : Fin 9 → Real) (x : Fin 2 → Complex),   Real.instLE.le (DoublingAnagram.chainEnergy (DoublingAnagram.transfer t x))     (instHMul.hMul (DoublingAnagram.rate t) (DoublingAnagram.chainEnergy x))",
+      "DoublingAnagram.chain_succ": "∀ (t : Fin 9 → Real) (k : Nat),   Eq (DoublingAnagram.chain t (instHAdd.hAdd k 1)) (DoublingAnagram.transfer t (DoublingAnagram.chain t k))",
+      "DoublingAnagram.chain_zero": "∀ (t : Fin 9 → Real), Eq (DoublingAnagram.chain t 0) (DoublingAnagram.initVec t)",
+      "DoublingAnagram.chordOf_add_le": "∀ (x y : Real),   Real.instLE.le (DoublingAnagram.chordOf (instHAdd.hAdd x y))     (instHAdd.hAdd (DoublingAnagram.chordOf x) (DoublingAnagram.chordOf y))",
+      "DoublingAnagram.chordOf_eq_of_neg": "∀ {x y : Real}, Eq x (Real.instNeg.neg y) → Eq (DoublingAnagram.chordOf x) (DoublingAnagram.chordOf y)",
+      "DoublingAnagram.chordOf_neg": "∀ (x : Real), Eq (DoublingAnagram.chordOf (Real.instNeg.neg x)) (DoublingAnagram.chordOf x)",
+      "DoublingAnagram.chordOf_nonneg": "∀ (x : Real), Real.instLE.le 0 (DoublingAnagram.chordOf x)",
+      "DoublingAnagram.chordOf_sq": "∀ (x : Real), Eq (instHPow.hPow (DoublingAnagram.chordOf x) 2) (instHSub.hSub 2 (instHMul.hMul 2 (Real.cos x)))",
+      "DoublingAnagram.chordOf_sub_le": "∀ (x y : Real),   Real.instLE.le (DoublingAnagram.chordOf (instHSub.hSub x y))     (instHAdd.hAdd (DoublingAnagram.chordOf x) (DoublingAnagram.chordOf y))",
+      "DoublingAnagram.chordSum_eq": "∀ (t : Fin 9 → Real), Eq (DoublingAnagram.chordSum t) (DoublingAnagram.chordSumT t)",
+      "DoublingAnagram.continuous_chain": "∀ (k : Nat) (a : Fin 2), Continuous fun t => DoublingAnagram.chain t k a",
+      "DoublingAnagram.continuous_diagGauss": "Continuous DoublingAnagram.diagGauss",
+      "DoublingAnagram.continuous_theta": "∀ (a : Fin 2) (d : Fin 10), Continuous fun t => DoublingAnagram.theta t a d",
+      "DoublingAnagram.corr_zero_add_corr_one": "∀ (t : Fin 9 → Real), Eq (instHAdd.hAdd (DoublingAnagram.corr t 0) (DoublingAnagram.corr t 1)) 0",
+      "DoublingAnagram.countDiff_eq": "∀ (k a n v : Nat),   instLENat.le a 1 →     Eq (DoublingAnagram.countDiff k a n v)       (instHSub.hSub (List.count v (DoublingAnagram.digitsLen k (instHAdd.hAdd (instHMul.hMul 2 n) a))).cast         (List.count v (DoublingAnagram.digitsLen k n)).cast)",
+      "DoublingAnagram.covMatrix_cast": "∀ (i j : Fin 9),   Eq (DoublingAnagram.covMatrix i j).cast     (instHAdd.hAdd       (instHMul.hMul (1 / 20)         (Finset.univ.sum fun a =>           Finset.univ.sum fun d => instHMul.hMul (DoublingAnagram.step a d i).cast (DoublingAnagram.step a d j).cast))       (instHMul.hMul (1 / 200)         (instHAdd.hAdd           (Finset.univ.sum fun a =>             Finset.univ.sum fun d =>               Finset.univ.sum fun e =>                 instHMul.hMul (DoublingAnagram.step a d i).cast                   (DoublingAnagram.step (DoublingAnagram.carryOut d) e j).cast)           (Finset.univ.sum fun a =>             Finset.univ.sum fun d =>               Finset.univ.sum fun e =>                 instHMul.hMul (DoublingAnagram.step a d j).cast                   (DoublingAnagram.step (DoublingAnagram.carryOut d) e i).cast))))",
+      "DoublingAnagram.covMatrix_det": "Eq DoublingAnagram.covMatrix.det (8613 / 1600000000000)",
+      "DoublingAnagram.covMatrix_eq_ldl": "∀ (i j : Fin 9),   Eq (DoublingAnagram.covMatrix i j)     (Finset.univ.sum fun k =>       instHMul.hMul (instHMul.hMul (DoublingAnagram.ldlL i k) (DoublingAnagram.ldlD k)) (DoublingAnagram.ldlL j k))",
+      "DoublingAnagram.covMatrix_eq_ldl_pair": "∀ (p : Prod (Fin 9) (Fin 9)),   Eq (DoublingAnagram.covMatrix p.fst p.snd)     (Finset.univ.sum fun k =>       instHMul.hMul (instHMul.hMul (DoublingAnagram.ldlL p.fst k) (DoublingAnagram.ldlD k))         (DoublingAnagram.ldlL p.snd k))",
+      "DoublingAnagram.covMatrix_eq_mul": "Eq DoublingAnagram.covMatrix   (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul     (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul DoublingAnagram.ldlL (Matrix.diagonal DoublingAnagram.ldlD))     DoublingAnagram.ldlL.transpose)",
+      "DoublingAnagram.decayRate_pos": "Real.instLT.lt 0 DoublingAnagram.decayRate",
+      "DoublingAnagram.diagGauss_eq_prod": "∀ (y : Fin 9 → Real),   Eq (DoublingAnagram.diagGauss y)     (Finset.univ.prod fun k =>       Real.exp         (instHMul.hMul (Real.instNeg.neg (instHDiv.hDiv (DoublingAnagram.ldlD k).cast 2)) (instHPow.hPow (y k) 2)))",
+      "DoublingAnagram.digit_residual": "∀ (θ ℓ c u : Real),   Real.instLE.le u 1 →     Real.instLE.le (abs θ) u →       Real.instLE.le (abs ℓ) u →         Real.instLE.le (abs c) (instHMul.hMul (3 / 2) (instHPow.hPow u 2)) →           Real.instLE.le             (Complex.instNorm.norm               (instHSub.hSub                 (instHMul.hMul (Complex.exp (instHMul.hMul (Complex.ofReal θ) Complex.I))                   (instHAdd.hAdd (instHAdd.hAdd 1 (instHMul.hMul (Complex.ofReal ℓ) Complex.I)) (Complex.ofReal c)))                 (instHAdd.hAdd                   (instHAdd.hAdd                     (instHSub.hSub 1                       (instHAdd.hAdd (instHDiv.hDiv (instHPow.hPow (Complex.ofReal θ) 2) 2)                         (instHMul.hMul (Complex.ofReal θ) (Complex.ofReal ℓ))))                     (Complex.ofReal c))                   (instHMul.hMul (instHAdd.hAdd (Complex.ofReal θ) (Complex.ofReal ℓ)) Complex.I))))             (instHMul.hMul (25 / 4) (instHPow.hPow u 3))",
+      "DoublingAnagram.digits_eq_digitsLen": "∀ (k n : Nat),   instLENat.le (instHPow.hPow 10 k) n →     instLTNat.lt n (instHPow.hPow 10 (instHAdd.hAdd k 1)) →       Eq (Nat.digits 10 n) (DoublingAnagram.digitsLen (instHAdd.hAdd k 1) n)",
+      "DoublingAnagram.ell_div": "∀ (s : Fin 9 → Real) (r : Real) (a : Fin 2),   Eq (DoublingAnagram.ell (fun i => instHDiv.hDiv (s i) r) a) (instHDiv.hDiv (DoublingAnagram.ell s a) r)",
+      "DoublingAnagram.ell_zero_add_ell_one": "∀ (t : Fin 9 → Real), Eq (instHAdd.hAdd (DoublingAnagram.ell t 0) (DoublingAnagram.ell t 1)) 0",
+      "DoublingAnagram.error_scale": "∀ (r U : Real),   Real.instLT.lt 0 r →     Eq       (instHAdd.hAdd (instHMul.hMul 3 (instHDiv.hDiv U r))         (instHMul.hMul (instHMul.hMul 4 (instHPow.hPow r 2)) (instHPow.hPow (instHDiv.hDiv U r) 3)))       (instHDiv.hDiv (instHAdd.hAdd (instHMul.hMul 3 U) (instHMul.hMul 4 (instHPow.hPow U 3))) r)",
+      "DoublingAnagram.eventually_mem_box": "∀ (s : Fin 9 → Real),   Filter.Eventually     (fun k => Set.instMembership.mem DoublingAnagram.box (instHSMul.hSMul (Real.instInv.inv k.cast.sqrt) s))     Filter.atTop",
+      "DoublingAnagram.exp_phase_succ": "∀ (k : Nat) (a : Fin 2) (n : Nat) (t : Fin 9 → Real),   Eq     (Complex.exp       (instHMul.hMul         (Complex.ofReal           (Finset.univ.sum fun v =>             instHMul.hMul (t v) (DoublingAnagram.countDiff (instHAdd.hAdd (instHAdd.hAdd k 1) 1) a.val n v.val).cast))         Complex.I))     (DoublingAnagram.splitTerm t a k (instHMod.hMod n 10) (instHDiv.hDiv n 10))",
+      "DoublingAnagram.five_phase": "∀ (p q1 q2 q3 q4 : Real),   Real.instLE.le     (instHAdd.hAdd       (instHPow.hPow         (Complex.instNorm.norm           (instHAdd.hAdd             (instHAdd.hAdd               (instHAdd.hAdd (instHAdd.hAdd (DoublingAnagram.phaseOf p) (DoublingAnagram.phaseOf q1))                 (DoublingAnagram.phaseOf q2))               (DoublingAnagram.phaseOf q3))             (DoublingAnagram.phaseOf q4)))         2)       (instHAdd.hAdd         (instHAdd.hAdd           (instHAdd.hAdd (instHPow.hPow (DoublingAnagram.chordOf (instHSub.hSub q1 p)) 2)             (instHPow.hPow (DoublingAnagram.chordOf (instHSub.hSub q2 p)) 2))           (instHPow.hPow (DoublingAnagram.chordOf (instHSub.hSub q3 p)) 2))         (instHPow.hPow (DoublingAnagram.chordOf (instHSub.hSub q4 p)) 2)))     25",
+      "DoublingAnagram.five_phase_last": "∀ (q1 q2 q3 q4 p : Real),   Real.instLE.le     (instHAdd.hAdd       (instHPow.hPow         (Complex.instNorm.norm           (instHAdd.hAdd             (instHAdd.hAdd               (instHAdd.hAdd (instHAdd.hAdd (DoublingAnagram.phaseOf q1) (DoublingAnagram.phaseOf q2))                 (DoublingAnagram.phaseOf q3))               (DoublingAnagram.phaseOf q4))             (DoublingAnagram.phaseOf p)))         2)       (instHAdd.hAdd         (instHAdd.hAdd           (instHAdd.hAdd (instHPow.hPow (DoublingAnagram.chordOf (instHSub.hSub q1 p)) 2)             (instHPow.hPow (DoublingAnagram.chordOf (instHSub.hSub q2 p)) 2))           (instHPow.hPow (DoublingAnagram.chordOf (instHSub.hSub q3 p)) 2))         (instHPow.hPow (DoublingAnagram.chordOf (instHSub.hSub q4 p)) 2)))     25",
+      "DoublingAnagram.four_sq_le_chordOf_sq": "∀ (x : Real),   Real.instLE.le (abs x) Real.pi →     Real.instLE.le (instHMul.hMul 4 (instHPow.hPow x 2))       (instHMul.hMul (instHPow.hPow Real.pi 2) (instHPow.hPow (DoublingAnagram.chordOf x) 2))",
+      "DoublingAnagram.initVec_eq": "∀ (t : Fin 9 → Real) (a : Fin 2),   Eq (DoublingAnagram.initVec t a)     (instHMul.hMul (1 / 10)       (instHAdd.hAdd         (instHAdd.hAdd           (instHAdd.hAdd (DoublingAnagram.phaseOf (DoublingAnagram.theta t a 1))             (DoublingAnagram.phaseOf (DoublingAnagram.theta t a 2)))           (DoublingAnagram.phaseOf (DoublingAnagram.theta t a 3)))         (DoublingAnagram.phaseOf (DoublingAnagram.theta t a 4))))",
+      "DoublingAnagram.integrable_exp_neg_mul_sum_sq": "∀ (c : Real),   Real.instLT.lt 0 c →     MeasureTheory.Integrable       (fun t => Real.exp (instHMul.hMul (Real.instNeg.neg c) (Finset.univ.sum fun i => instHPow.hPow (t i) 2)))       MeasureTheory.MeasureSpace.pi.volume",
+      "DoublingAnagram.integral_box_exp": "∀ (c : Fin 9 → Int),   Eq     (MeasureTheory.integral (MeasureTheory.MeasureSpace.pi.volume.restrict DoublingAnagram.box) fun t =>       Complex.exp (instHMul.hMul (Complex.ofReal (Finset.univ.sum fun v => instHMul.hMul (t v) (c v).cast)) Complex.I))     (instHMul.hMul (instHPow.hPow (instHMul.hMul 2 (Complex.ofReal Real.pi)) 9) (ite (∀ (v : Fin 9), Eq (c v) 0) 1 0))",
+      "DoublingAnagram.integral_box_prod": "∀ (f : Fin 9 → Real → Complex),   Eq     (MeasureTheory.integral (MeasureTheory.MeasureSpace.pi.volume.restrict DoublingAnagram.box) fun t =>       Finset.univ.prod fun v => f v (t v))     (Finset.univ.prod fun v =>       MeasureTheory.integral (Real.measureSpace.volume.restrict (Set.Icc (Real.instNeg.neg Real.pi) Real.pi)) fun x =>         f v x)",
+      "DoublingAnagram.integral_diagGauss": "Eq (MeasureTheory.integral MeasureTheory.MeasureSpace.pi.volume fun y => DoublingAnagram.diagGauss y)   (instHMul.hMul (instHPow.hPow (instHMul.hMul 2 Real.pi) (9 / 2)) (1600000000000 / 8613).sqrt)",
+      "DoublingAnagram.integral_exp_int": "∀ (c : Int),   Eq     (MeasureTheory.integral (Real.measureSpace.volume.restrict (Set.Icc (Real.instNeg.neg Real.pi) Real.pi)) fun x =>       Complex.exp (instHMul.hMul (Complex.ofReal (instHMul.hMul x c.cast)) Complex.I))     (ite (Eq c 0) (instHMul.hMul 2 (Complex.ofReal Real.pi)) 0)",
+      "DoublingAnagram.integral_exp_neg_quadForm": "Eq   (MeasureTheory.integral MeasureTheory.MeasureSpace.pi.volume fun t =>     Real.exp (instHDiv.hDiv (Real.instNeg.neg (DoublingAnagram.quadForm t)) 2))   (instHMul.hMul (instHPow.hPow (instHMul.hMul 2 Real.pi) (9 / 2)) (1600000000000 / 8613).sqrt)",
+      "DoublingAnagram.integral_scaled": "∀ (k : Nat),   Eq (MeasureTheory.integral MeasureTheory.MeasureSpace.pi.volume fun s => DoublingAnagram.scaled k s)     (instHSMul.hSMul (instHPow.hPow k.cast.sqrt 9)       (MeasureTheory.integral (MeasureTheory.MeasureSpace.pi.volume.restrict DoublingAnagram.box) fun t =>         DoublingAnagram.chain t k 0))",
+      "DoublingAnagram.iterate_transfer_smul": "∀ (t : Fin 9 → Real) (k : Nat) (c : Complex) (x : Fin 2 → Complex),   Eq (Nat.iterate (DoublingAnagram.transfer t) k (instHSMul.hSMul c x))     (instHSMul.hSMul c (Nat.iterate (DoublingAnagram.transfer t) k x))",
+      "DoublingAnagram.iterate_transfer_sub": "∀ (t : Fin 9 → Real) (k : Nat) (x y : Fin 2 → Complex),   Eq (Nat.iterate (DoublingAnagram.transfer t) k (instHSub.hSub x y))     (instHSub.hSub (Nat.iterate (DoublingAnagram.transfer t) k x) (Nat.iterate (DoublingAnagram.transfer t) k y))",
+      "DoublingAnagram.lam_div_sqrt": "∀ (s : Fin 9 → Real) (k : Nat),   Eq (DoublingAnagram.lam fun i => instHDiv.hDiv (s i) k.cast.sqrt)     (instHAdd.hAdd 1       (instHDiv.hDiv         (instHDiv.hDiv (Real.instNeg.neg (instHAdd.hAdd (DoublingAnagram.sv s 0) (DoublingAnagram.sv s 1))) 2) k.cast))",
+      "DoublingAnagram.ldlD_pos": "∀ (k : Fin 9), Rat.instLT.lt 0 (DoublingAnagram.ldlD k)",
+      "DoublingAnagram.ldlD_prod": "Eq (Finset.univ.prod fun k => DoublingAnagram.ldlD k) (8613 / 1600000000000)",
+      "DoublingAnagram.ldlLTr_det": "Eq DoublingAnagram.ldlLTr.det 1",
+      "DoublingAnagram.ldlL_det": "Eq DoublingAnagram.ldlL.det 1",
+      "DoublingAnagram.ldlL_diag": "∀ (i : Fin 9), Eq (DoublingAnagram.ldlL i i) 1",
+      "DoublingAnagram.ldlL_isLowerTriangular": "DoublingAnagram.ldlL.IsLowerTriangular",
+      "DoublingAnagram.ldlL_upper_zero_pair": "∀ (p : Prod (Fin 9) (Fin 9)), instLTFin.lt p.fst p.snd → Eq (DoublingAnagram.ldlL p.fst p.snd) 0",
+      "DoublingAnagram.limitConstant_bounds": "And (Real.instLT.lt 1.39551 DoublingAnagram.limitConstant) (Real.instLT.lt DoublingAnagram.limitConstant 1.39552)",
+      "DoublingAnagram.limitConstant_pos": "Real.instLT.lt 0 DoublingAnagram.limitConstant",
+      "DoublingAnagram.limitConstant_sq": "Eq (instHPow.hPow DoublingAnagram.limitConstant 2)   (instHDiv.hDiv (instHMul.hMul (4 / 25) (1600000000000 / 8613)) (instHPow.hPow (instHMul.hMul 2 Real.pi) 9))",
+      "DoublingAnagram.limit_value": "Eq   (instHMul.hMul (Complex.instInv.inv (instHPow.hPow (instHMul.hMul 2 (Complex.ofReal Real.pi)) 9))     (MeasureTheory.integral MeasureTheory.MeasureSpace.pi.volume fun s =>       instHMul.hMul (2 / 5)         (Complex.ofReal (Real.exp (instHDiv.hDiv (Real.instNeg.neg (DoublingAnagram.quadForm s)) 2)))))   (Complex.ofReal DoublingAnagram.limitConstant)",
+      "DoublingAnagram.lt_ten_of_mem_digitsLen": "∀ {k n x : Nat}, List.instMembership.mem (DoublingAnagram.digitsLen k n) x → instLTNat.lt x 10",
+      "DoublingAnagram.map_toLin'_ldlLTr": "Eq   (MeasureTheory.Measure.map (LinearMap.instFunLike.coe (EquivLike.toFunLike.coe Matrix.toLin' DoublingAnagram.ldlLTr))     MeasureTheory.MeasureSpace.pi.volume)   MeasureTheory.MeasureSpace.pi.volume",
+      "DoublingAnagram.measurableSet_box": "MeasurableSet DoublingAnagram.box",
+      "DoublingAnagram.norm_avg_le": "∀ (f : Fin 10 → Complex) (c : Real),   (∀ (d : Fin 10), Real.instLE.le (Complex.instNorm.norm (f d)) c) →     Real.instLE.le (Complex.instNorm.norm (instHMul.hMul (1 / 10) (Finset.univ.sum fun d => f d))) c",
+      "DoublingAnagram.norm_chain_le": "∀ (t : Fin 9 → Real),   (∀ (i : Fin 9), Real.instLE.le (abs (t i)) Real.pi) →     ∀ (k : Nat),       Real.instLE.le (Complex.instNorm.norm (DoublingAnagram.chain t k 0))         (Real.exp           (Real.instNeg.neg             (instHMul.hMul (instHMul.hMul DoublingAnagram.decayRate k.cast)               (Finset.univ.sum fun i => instHPow.hPow (t i) 2))))",
+      "DoublingAnagram.norm_chain_sub_le": "∀ {t : Fin 9 → Real} {u : Real},   (∀ (a : Fin 2) (d : Fin 10), Real.instLE.le (abs (DoublingAnagram.theta t a d)) u) →     Real.instLE.le u 1 →       Real.instLE.le 0 (instHAdd.hAdd (DoublingAnagram.sv t 0) (DoublingAnagram.sv t 1)) →         ∀ (k : Nat),           Real.instLE.le             (Complex.instNorm.norm               (instHSub.hSub (DoublingAnagram.chain t k 0)                 (instHMul.hMul (2 / 5) (instHPow.hPow (Complex.ofReal (DoublingAnagram.lam t)) k))))             (instHAdd.hAdd (instHMul.hMul 3 u) (instHMul.hMul (instHMul.hMul 4 k.cast) (instHPow.hPow u 3)))",
+      "DoublingAnagram.norm_exp_mul_I_sub_le": "∀ (x : Real),   Real.instLE.le (abs x) 1 →     Real.instLE.le       (Complex.instNorm.norm         (instHSub.hSub (Complex.exp (instHMul.hMul (Complex.ofReal x) Complex.I))           (instHSub.hSub (instHAdd.hAdd 1 (instHMul.hMul (Complex.ofReal x) Complex.I))             (instHDiv.hDiv (instHPow.hPow (Complex.ofReal x) 2) 2))))       (instHPow.hPow (abs x) 3)",
+      "DoublingAnagram.norm_four_phase_le": "∀ (a b c d : Real),   Real.instLE.le     (Complex.instNorm.norm       (instHAdd.hAdd         (instHAdd.hAdd (instHAdd.hAdd (DoublingAnagram.phaseOf a) (DoublingAnagram.phaseOf b))           (DoublingAnagram.phaseOf c))         (DoublingAnagram.phaseOf d)))     4",
+      "DoublingAnagram.norm_initVec_le": "∀ (t : Fin 9 → Real) (a : Fin 2), Real.instLE.le (Complex.instNorm.norm (DoublingAnagram.initVec t a)) (2 / 5)",
+      "DoublingAnagram.norm_initVec_sub_le": "∀ {t : Fin 9 → Real} {u : Real},   (∀ (a : Fin 2) (d : Fin 10), Real.instLE.le (abs (DoublingAnagram.theta t a d)) u) →     Real.instLE.le u 1 →       ∀ (a : Fin 2),         Real.instLE.le           (Complex.instNorm.norm             (instHSub.hSub (DoublingAnagram.initVec t a) (instHMul.hMul (2 / 5) (DoublingAnagram.vec t a))))           (instHMul.hMul 2 u)",
+      "DoublingAnagram.norm_iterate_sub_le": "∀ (t : Fin 9 → Real) (c : Complex),   Real.instLE.le (Complex.instNorm.norm c) 1 →     ∀ (v : Fin 2 → Complex) (k : Nat),       Real.instLE.le         (Pi.normedRing.norm           (instHSub.hSub (Nat.iterate (DoublingAnagram.transfer t) k v) (instHSMul.hSMul (instHPow.hPow c k) v)))         (instHMul.hMul k.cast (Pi.normedRing.norm (instHSub.hSub (DoublingAnagram.transfer t v) (instHSMul.hSMul c v))))",
+      "DoublingAnagram.norm_iterate_transfer_le": "∀ (t : Fin 9 → Real) (k : Nat) (x : Fin 2 → Complex),   Real.instLE.le (Pi.normedRing.norm (Nat.iterate (DoublingAnagram.transfer t) k x)) (Pi.normedRing.norm x)",
+      "DoublingAnagram.norm_ofReal_le": "∀ {x c : Real}, Real.instLE.le (abs x) c → Real.instLE.le (Complex.instNorm.norm (Complex.ofReal x)) c",
+      "DoublingAnagram.norm_one_div_ten": "Eq (Complex.instNorm.norm (1 / 10)) (1 / 10)",
+      "DoublingAnagram.norm_phaseOf": "∀ (x : Real), Eq (Complex.instNorm.norm (DoublingAnagram.phaseOf x)) 1",
+      "DoublingAnagram.norm_scaled_le": "∀ (k : Nat),   instLTNat.lt 0 k →     ∀ (s : Fin 9 → Real),       Real.instLE.le (Complex.instNorm.norm (DoublingAnagram.scaled k s))         (Real.exp           (instHMul.hMul (Real.instNeg.neg DoublingAnagram.decayRate) (Finset.univ.sum fun i => instHPow.hPow (s i) 2)))",
+      "DoublingAnagram.norm_transfer_le": "∀ (t : Fin 9 → Real) (x : Fin 2 → Complex),   Real.instLE.le (Pi.normedRing.norm (DoublingAnagram.transfer t x)) (Pi.normedRing.norm x)",
+      "DoublingAnagram.norm_transfer_vec_sub_le": "∀ {t : Fin 9 → Real} {u : Real},   (∀ (a : Fin 2) (d : Fin 10), Real.instLE.le (abs (DoublingAnagram.theta t a d)) u) →     Real.instLE.le u 1 →       ∀ (a : Fin 2),         Real.instLE.le           (Complex.instNorm.norm             (instHSub.hSub (DoublingAnagram.transfer t (DoublingAnagram.vec t) a)               (instHMul.hMul (Complex.ofReal (DoublingAnagram.lam t)) (DoublingAnagram.vec t a))))           (instHMul.hMul 10 (instHPow.hPow u 3))",
+      "DoublingAnagram.perm_digitsLen_of_count": "∀ (k m n : Nat),   (∀ (v : Nat),       instLTNat.lt v 9 →         Eq (List.count v (DoublingAnagram.digitsLen k m)) (List.count v (DoublingAnagram.digitsLen k n))) →     (DoublingAnagram.digitsLen k m).Perm (DoublingAnagram.digitsLen k n)",
+      "DoublingAnagram.phaseOf_add": "∀ (x y : Real),   Eq (DoublingAnagram.phaseOf (instHAdd.hAdd x y))     (instHMul.hMul (DoublingAnagram.phaseOf x) (DoublingAnagram.phaseOf y))",
+      "DoublingAnagram.phaseOf_im": "∀ (x : Real), Eq (DoublingAnagram.phaseOf x).im (Real.sin x)",
+      "DoublingAnagram.phaseOf_re": "∀ (x : Real), Eq (DoublingAnagram.phaseOf x).re (Real.cos x)",
+      "DoublingAnagram.phase_succ": "∀ (k : Nat) (a : Fin 2) (n : Nat) (t : Fin 9 → Real),   Eq (Finset.univ.sum fun v => instHMul.hMul (t v) (DoublingAnagram.countDiff (instHAdd.hAdd k 1) a.val n v.val).cast)     (instHAdd.hAdd (DoublingAnagram.theta t a ⟨instHMod.hMod n 10, ⋯⟩)       (Finset.univ.sum fun v =>         instHMul.hMul (t v)           (DoublingAnagram.countDiff k (instHDiv.hDiv (instHMod.hMod n 10) 5) (instHDiv.hDiv n 10) v.val).cast))",
+      "DoublingAnagram.pi_sq_le_ten": "Real.instLE.le (instHPow.hPow Real.pi 2) 10",
+      "DoublingAnagram.prod_sqrt_gauss": "Eq (Finset.univ.prod fun k => (instHDiv.hDiv Real.pi (instHDiv.hDiv (DoublingAnagram.ldlD k).cast 2)).sqrt)   (instHMul.hMul (instHPow.hPow (instHMul.hMul 2 Real.pi) (9 / 2)) (1600000000000 / 8613).sqrt)",
+      "DoublingAnagram.quadForm_eq": "∀ (t : Fin 9 → Real),   Eq (DoublingAnagram.quadForm t)     (Finset.univ.sum fun k => instHMul.hMul (DoublingAnagram.ldlD k).cast (instHPow.hPow (DoublingAnagram.ldlY t k) 2))",
+      "DoublingAnagram.quadForm_nonneg": "∀ (t : Fin 9 → Real), Real.instLE.le 0 (DoublingAnagram.quadForm t)",
+      "DoublingAnagram.quad_split": "∀ (A B c : Fin 9 → Fin 9 → Real),   (∀ (i j : Fin 9),       Eq (c i j)         (instHAdd.hAdd (instHMul.hMul (1 / 20) (A i j)) (instHMul.hMul (1 / 200) (instHAdd.hAdd (B i j) (B j i))))) →     ∀ (t : Fin 9 → Real),       Eq (Finset.univ.sum fun i => Finset.univ.sum fun j => instHMul.hMul (instHMul.hMul (c i j) (t i)) (t j))         (instHAdd.hAdd           (instHMul.hMul (1 / 20)             (Finset.univ.sum fun i => Finset.univ.sum fun j => instHMul.hMul (instHMul.hMul (A i j) (t i)) (t j)))           (instHMul.hMul (1 / 100)             (Finset.univ.sum fun i => Finset.univ.sum fun j => instHMul.hMul (instHMul.hMul (B i j) (t i)) (t j))))",
+      "DoublingAnagram.quad_sum_eq_of_ldl": "∀ {n : Nat} (C L : Fin n → Fin n → Real) (D : Fin n → Real),   (∀ (i j : Fin n), Eq (C i j) (Finset.univ.sum fun k => instHMul.hMul (instHMul.hMul (L i k) (D k)) (L j k))) →     ∀ (t : Fin n → Real),       Eq (Finset.univ.sum fun i => Finset.univ.sum fun j => instHMul.hMul (instHMul.hMul (C i j) (t i)) (t j))         (Finset.univ.sum fun k =>           instHMul.hMul (D k) (instHPow.hPow (Finset.univ.sum fun i => instHMul.hMul (L i k) (t i)) 2))",
+      "DoublingAnagram.rate_le": "∀ (t : Fin 9 → Real),   Real.instLE.le (DoublingAnagram.rate t) (instHSub.hSub 1 (instHDiv.hDiv (DoublingAnagram.chordSum t) 100))",
+      "DoublingAnagram.rate_le_exp": "∀ (t : Fin 9 → Real),   (∀ (i : Fin 9), Real.instLE.le (abs (t i)) Real.pi) →     Real.instLE.le (DoublingAnagram.rate t)       (Real.exp (instHDiv.hDiv (Real.instNeg.neg (Finset.univ.sum fun i => instHPow.hPow (t i) 2)) 144000))",
+      "DoublingAnagram.rate_nonneg": "∀ (t : Fin 9 → Real), Real.instLE.le 0 (DoublingAnagram.rate t)",
+      "DoublingAnagram.rpow_nine_half": "∀ (x : Real), Real.instLE.le 0 x → Eq (instHPow.hPow x (9 / 2)) (instHPow.hPow x.sqrt 9)",
+      "DoublingAnagram.sq_le_of_chordOf_le": "∀ (x r : Real),   Real.instLE.le (abs x) Real.pi →     Real.instLE.le (DoublingAnagram.chordOf x) (instHMul.hMul 8 r) →       Real.instLE.le (instHPow.hPow x 2) (instHMul.hMul 160 (instHPow.hPow r 2))",
+      "DoublingAnagram.sq_norm_eq": "∀ (w : Complex),   Eq (instHPow.hPow (Complex.instNorm.norm w) 2) (instHAdd.hAdd (instHPow.hPow w.re 2) (instHPow.hPow w.im 2))",
+      "DoublingAnagram.sq_norm_mul_add_le": "∀ (u v y z : Complex),   Real.instLE.le (instHPow.hPow (Complex.instNorm.norm (instHAdd.hAdd (instHMul.hMul u y) (instHMul.hMul v z))) 2)     (instHMul.hMul       (instHAdd.hAdd (instHPow.hPow (Complex.instNorm.norm u) 2) (instHPow.hPow (Complex.instNorm.norm v) 2))       (instHAdd.hAdd (instHPow.hPow (Complex.instNorm.norm y) 2) (instHPow.hPow (Complex.instNorm.norm z) 2)))",
+      "DoublingAnagram.sq_norm_phaseHi_le": "∀ (t : Fin 9 → Real) (a : Fin 2),   Real.instLE.le     (instHAdd.hAdd (instHPow.hPow (Complex.instNorm.norm (DoublingAnagram.phaseHi t a)) 2)       (instHAdd.hAdd         (instHAdd.hAdd           (instHAdd.hAdd             (instHPow.hPow               (DoublingAnagram.chordOf (instHSub.hSub (DoublingAnagram.theta t a 5) (DoublingAnagram.theta t a 9))) 2)             (instHPow.hPow               (DoublingAnagram.chordOf (instHSub.hSub (DoublingAnagram.theta t a 6) (DoublingAnagram.theta t a 9))) 2))           (instHPow.hPow             (DoublingAnagram.chordOf (instHSub.hSub (DoublingAnagram.theta t a 7) (DoublingAnagram.theta t a 9))) 2))         (instHPow.hPow           (DoublingAnagram.chordOf (instHSub.hSub (DoublingAnagram.theta t a 8) (DoublingAnagram.theta t a 9))) 2)))     25",
+      "DoublingAnagram.sq_norm_phaseLo_le": "∀ (t : Fin 9 → Real) (a : Fin 2),   Real.instLE.le     (instHAdd.hAdd (instHPow.hPow (Complex.instNorm.norm (DoublingAnagram.phaseLo t a)) 2)       (instHAdd.hAdd         (instHAdd.hAdd           (instHAdd.hAdd             (instHPow.hPow               (DoublingAnagram.chordOf (instHSub.hSub (DoublingAnagram.theta t a 1) (DoublingAnagram.theta t a 0))) 2)             (instHPow.hPow               (DoublingAnagram.chordOf (instHSub.hSub (DoublingAnagram.theta t a 2) (DoublingAnagram.theta t a 0))) 2))           (instHPow.hPow             (DoublingAnagram.chordOf (instHSub.hSub (DoublingAnagram.theta t a 3) (DoublingAnagram.theta t a 0))) 2))         (instHPow.hPow           (DoublingAnagram.chordOf (instHSub.hSub (DoublingAnagram.theta t a 4) (DoublingAnagram.theta t a 0))) 2)))     25",
+      "DoublingAnagram.sq_norm_transfer_le": "∀ (t : Fin 9 → Real) (x : Fin 2 → Complex) (a : Fin 2),   Real.instLE.le (instHPow.hPow (Complex.instNorm.norm (DoublingAnagram.transfer t x a)) 2)     (instHMul.hMul       (instHDiv.hDiv         (instHAdd.hAdd (instHPow.hPow (Complex.instNorm.norm (DoublingAnagram.phaseLo t a)) 2)           (instHPow.hPow (Complex.instNorm.norm (DoublingAnagram.phaseHi t a)) 2))         100)       (DoublingAnagram.chainEnergy x))",
+      "DoublingAnagram.step_cast": "∀ (a : Fin 2) (d : Nat) (hd : instLTNat.lt d 10) (v : Fin 9),   Eq     (instHSub.hSub (ite (Eq (instHMod.hMod (instHAdd.hAdd (instHMul.hMul 2 d) a.val) 10) v.val) 1 0)         (ite (Eq d v.val) 1 0)).cast     (DoublingAnagram.step a ⟨d, hd⟩ v).cast",
+      "DoublingAnagram.step_sum": "∀ (v : Fin 9), Eq (Finset.univ.sum fun a => Finset.univ.sum fun d => DoublingAnagram.step a d v) 0",
+      "DoublingAnagram.sum_Ico_digit": "∀ {M : Type u_1} [inst : AddCommMonoid M] (k : Nat) (g : Nat → Nat → M),   Eq     ((Finset.Ico (instHPow.hPow 10 (instHAdd.hAdd k 1)) (instHMul.hMul 5 (instHPow.hPow 10 (instHAdd.hAdd k 1)))).sum       fun n => g (instHMod.hMod n 10) (instHDiv.hDiv n 10))     ((Finset.range 10).sum fun d =>       (Finset.Ico (instHPow.hPow 10 k) (instHMul.hMul 5 (instHPow.hPow 10 k))).sum fun m => g d m)",
+      "DoublingAnagram.sum_carryOut": "∀ {M : Type u_1} [inst : AddCommMonoid M] (f : Fin 2 → M),   Eq (Finset.univ.sum fun d => f (DoublingAnagram.carryOut d))     (instHAdd.hAdd (instHSMul.hSMul 5 (f 0)) (instHSMul.hSMul 5 (f 1)))",
+      "DoublingAnagram.sum_count_digitsLen": "∀ (k n : Nat), Eq ((Finset.range 10).sum fun v => List.count v (DoublingAnagram.digitsLen k n)) k",
+      "DoublingAnagram.sum_exp_countDiff": "∀ (k : Nat) (a : Fin 2) (t : Fin 9 → Real),   Eq     ((Finset.Ico (instHPow.hPow 10 k) (instHMul.hMul 5 (instHPow.hPow 10 k))).sum fun n =>       Complex.exp         (instHMul.hMul           (Complex.ofReal             (Finset.univ.sum fun v =>               instHMul.hMul (t v) (DoublingAnagram.countDiff (instHAdd.hAdd k 1) a.val n v.val).cast))           Complex.I))     (instHMul.hMul (instHPow.hPow 10 (instHAdd.hAdd k 1)) (DoublingAnagram.chain t k a))",
+      "DoublingAnagram.sum_fin_ten": "∀ {M : Type u_1} [inst : AddCommMonoid M] (f : Fin 10 → M),   Eq (Finset.univ.sum fun d => f d) ((Finset.range 10).sum fun d => f ⟨instHMod.hMod d 10, ⋯⟩)",
+      "DoublingAnagram.sum_form": "∀ {ι : Type u_1} (s : Finset ι) (X C Θ Λ : ι → Complex) (z : Complex),   Eq     (s.sum fun i =>       instHAdd.hAdd (instHAdd.hAdd (instHSub.hSub 1 (X i)) (C i)) (instHMul.hMul (instHAdd.hAdd (Θ i) (Λ i)) z))     (instHAdd.hAdd (instHAdd.hAdd (instHSub.hSub s.card.cast (s.sum fun i => X i)) (s.sum fun i => C i))       (instHMul.hMul (instHAdd.hAdd (s.sum fun i => Θ i) (s.sum fun i => Λ i)) z))",
+      "DoublingAnagram.sum_sq_le_chordSumT": "∀ (t : Fin 9 → Real),   (∀ (i : Fin 9), Real.instLE.le (abs (t i)) Real.pi) →     Real.instLE.le (Finset.univ.sum fun i => instHPow.hPow (t i) 2) (instHMul.hMul 1440 (DoublingAnagram.chordSumT t))",
+      "DoublingAnagram.sum_sq_le_of_chords": "∀ (t : Fin 9 → Real),   (∀ (i : Fin 9), Real.instLE.le (abs (t i)) Real.pi) →     ∀ (r : Real),       Real.instLE.le 0 r →         Real.instLE.le (DoublingAnagram.chordOf (instHSub.hSub (t 2) (t 1))) r →           Real.instLE.le (DoublingAnagram.chordOf (instHSub.hSub (t 8) (t 4))) r →             Real.instLE.le (DoublingAnagram.chordOf (instHSub.hSub (instHSub.hSub (t 0) (t 5)) (t 8))) r →               Real.instLE.le (DoublingAnagram.chordOf (instHSub.hSub (instHSub.hSub (t 4) (t 7)) (t 8))) r →                 Real.instLE.le (DoublingAnagram.chordOf (instHSub.hSub (instHSub.hSub (t 6) (t 8)) (t 8))) r →                   Real.instLE.le (DoublingAnagram.chordOf (instHSub.hSub (t 1) (t 5))) r →                     Real.instLE.le (DoublingAnagram.chordOf (instHSub.hSub (t 3) (t 6))) r →                       Real.instLE.le (DoublingAnagram.chordOf (instHSub.hSub (t 5) (t 7))) r →                         Real.instLE.le (DoublingAnagram.chordOf (instHSub.hSub (t 7) (t 8))) r →                           Real.instLE.le (Finset.univ.sum fun i => instHPow.hPow (t i) 2)                             (instHMul.hMul 1440 (instHPow.hPow r 2))",
+      "DoublingAnagram.sum_theta": "∀ (t : Fin 9 → Real), Eq (Finset.univ.sum fun a => Finset.univ.sum fun d => DoublingAnagram.theta t a d) 0",
+      "DoublingAnagram.sum_univ_nine": "∀ {M : Type u_1} [inst : AddCommMonoid M] (f : Fin 9 → M),   Eq (Finset.univ.sum fun i => f i)     (instHAdd.hAdd       (instHAdd.hAdd         (instHAdd.hAdd           (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd (f 0) (f 1)) (f 2)) (f 3)) (f 4))             (f 5))           (f 6))         (f 7))       (f 8))",
+      "DoublingAnagram.sum_univ_ten": "∀ {M : Type u_1} [inst : AddCommMonoid M] (f : Fin 10 → M),   Eq (Finset.univ.sum fun i => f i)     (instHAdd.hAdd       (instHAdd.hAdd         (instHAdd.hAdd           (instHAdd.hAdd             (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd (f 0) (f 1)) (f 2)) (f 3)) (f 4))               (f 5))             (f 6))           (f 7))         (f 8))       (f 9))",
+      "DoublingAnagram.sv_add_eq": "∀ (t : Fin 9 → Real),   Eq (instHAdd.hAdd (DoublingAnagram.sv t 0) (DoublingAnagram.sv t 1))     (Finset.univ.sum fun i =>       Finset.univ.sum fun j => instHMul.hMul (instHMul.hMul (DoublingAnagram.covMatrix i j).cast (t i)) (t j))",
+      "DoublingAnagram.sv_add_eq_quadForm": "∀ (t : Fin 9 → Real), Eq (instHAdd.hAdd (DoublingAnagram.sv t 0) (DoublingAnagram.sv t 1)) (DoublingAnagram.quadForm t)",
+      "DoublingAnagram.sv_div": "∀ (s : Fin 9 → Real) (r : Real) (a : Fin 2),   Eq (DoublingAnagram.sv (fun i => instHDiv.hDiv (s i) r) a)     (instHDiv.hDiv (DoublingAnagram.sv s a) (instHPow.hPow r 2))",
+      "DoublingAnagram.tendsto_chain_scaled": "∀ (s : Fin 9 → Real),   (∀ (t : Fin 9 → Real), Real.instLE.le 0 (instHAdd.hAdd (DoublingAnagram.sv t 0) (DoublingAnagram.sv t 1))) →     Filter.Tendsto (fun k => DoublingAnagram.chain (fun i => instHDiv.hDiv (s i) k.cast.sqrt) k 0) Filter.atTop       (nhds         (instHMul.hMul (2 / 5)           (Complex.ofReal             (Real.exp               (instHDiv.hDiv (Real.instNeg.neg (instHAdd.hAdd (DoublingAnagram.sv s 0) (DoublingAnagram.sv s 1))) 2)))))",
+      "DoublingAnagram.tendsto_integral_scaled": "Filter.Tendsto   (fun k => MeasureTheory.integral MeasureTheory.MeasureSpace.pi.volume fun s => DoublingAnagram.scaled k s)   Filter.atTop   (nhds     (MeasureTheory.integral MeasureTheory.MeasureSpace.pi.volume fun s =>       instHMul.hMul (2 / 5)         (Complex.ofReal (Real.exp (instHDiv.hDiv (Real.instNeg.neg (DoublingAnagram.quadForm s)) 2)))))",
+      "DoublingAnagram.tendsto_scaled": "∀ (s : Fin 9 → Real),   Filter.Tendsto (fun k => DoublingAnagram.scaled k s) Filter.atTop     (nhds       (instHMul.hMul (2 / 5)         (Complex.ofReal (Real.exp (instHDiv.hDiv (Real.instNeg.neg (DoublingAnagram.quadForm s)) 2)))))",
+      "DoublingAnagram.tendsto_shifted": "Filter.Tendsto   (fun k =>     instHDiv.hDiv (instHMul.hMul (DoublingAnagram.anagramCount (instHAdd.hAdd k 1)).cast (instHPow.hPow k.cast (9 / 2)))       (instHPow.hPow 10 (instHAdd.hAdd k 1)))   Filter.atTop (nhds DoublingAnagram.limitConstant)",
+      "DoublingAnagram.theta_div": "∀ (s : Fin 9 → Real) (r : Real) (a : Fin 2) (d : Fin 10),   Eq (DoublingAnagram.theta (fun i => instHDiv.hDiv (s i) r) a d) (instHDiv.hDiv (DoublingAnagram.theta s a d) r)",
+      "DoublingAnagram.theta_eq_single": "∀ (t : Fin 9 → Real) (a : Fin 2) (d : Fin 10) (i : Fin 9),   (∀ (v : Fin 9), Eq (DoublingAnagram.step a d v) (ite (Eq v i) 1 0)) → Eq (DoublingAnagram.theta t a d) (t i)",
+      "DoublingAnagram.theta_eq_sub": "∀ (t : Fin 9 → Real) (a : Fin 2) (d : Fin 10) (i j : Fin 9),   (∀ (v : Fin 9), Eq (DoublingAnagram.step a d v) (instHSub.hSub (ite (Eq v i) 1 0) (ite (Eq v j) 1 0))) →     Eq (DoublingAnagram.theta t a d) (instHSub.hSub (t i) (t j))",
+      "DoublingAnagram.theta_eq_zero": "∀ (t : Fin 9 → Real) (a : Fin 2) (d : Fin 10),   (∀ (v : Fin 9), Eq (DoublingAnagram.step a d v) 0) → Eq (DoublingAnagram.theta t a d) 0",
+      "DoublingAnagram.theta_values": "∀ (t : Fin 9 → Real),   And (Eq (DoublingAnagram.theta t 0 0) 0)     (And (Eq (DoublingAnagram.theta t 0 1) (instHSub.hSub (t 2) (t 1)))       (And (Eq (DoublingAnagram.theta t 0 4) (instHSub.hSub (t 8) (t 4)))         (And (Eq (DoublingAnagram.theta t 0 5) (instHSub.hSub (t 0) (t 5)))           (And (Eq (DoublingAnagram.theta t 0 7) (instHSub.hSub (t 4) (t 7)))             (And (Eq (DoublingAnagram.theta t 0 8) (instHSub.hSub (t 6) (t 8)))               (And (Eq (DoublingAnagram.theta t 0 9) (t 8))                 (And (Eq (DoublingAnagram.theta t 1 5) (instHSub.hSub (t 1) (t 5)))                   (And (Eq (DoublingAnagram.theta t 1 6) (instHSub.hSub (t 3) (t 6)))                     (And (Eq (DoublingAnagram.theta t 1 7) (instHSub.hSub (t 5) (t 7)))                       (And (Eq (DoublingAnagram.theta t 1 8) (instHSub.hSub (t 7) (t 8)))                         (Eq (DoublingAnagram.theta t 1 9) 0)))))))))))",
+      "DoublingAnagram.toLin'_ldlLTr": "∀ (t : Fin 9 → Real),   Eq (LinearMap.instFunLike.coe (EquivLike.toFunLike.coe Matrix.toLin' DoublingAnagram.ldlLTr) t)     (DoublingAnagram.ldlY t)",
+      "DoublingAnagram.transfer_add": "∀ (t : Fin 9 → Real) (x y : Fin 2 → Complex),   Eq (DoublingAnagram.transfer t (instHAdd.hAdd x y))     (instHAdd.hAdd (DoublingAnagram.transfer t x) (DoublingAnagram.transfer t y))",
+      "DoublingAnagram.transfer_eq": "∀ (t : Fin 9 → Real) (x : Fin 2 → Complex) (a : Fin 2),   Eq (DoublingAnagram.transfer t x a)     (instHMul.hMul (1 / 10)       (instHAdd.hAdd (instHMul.hMul (DoublingAnagram.phaseLo t a) (x 0))         (instHMul.hMul (DoublingAnagram.phaseHi t a) (x 1))))",
+      "DoublingAnagram.transfer_smul": "∀ (t : Fin 9 → Real) (c : Complex) (x : Fin 2 → Complex),   Eq (DoublingAnagram.transfer t (instHSMul.hSMul c x)) (instHSMul.hSMul c (DoublingAnagram.transfer t x))",
+      "DoublingAnagram.transfer_sub": "∀ (t : Fin 9 → Real) (x y : Fin 2 → Complex),   Eq (DoublingAnagram.transfer t (instHSub.hSub x y))     (instHSub.hSub (DoublingAnagram.transfer t x) (DoublingAnagram.transfer t y))",
+      "DoublingAnagram.two_pi_rpow_sq": "Eq (instHPow.hPow (instHPow.hPow (instHMul.hMul 2 Real.pi) (Real.instNeg.neg (9 / 2))) 2)   (Real.instInv.inv (instHPow.hPow (instHMul.hMul 2 Real.pi) 9))"
+    },
+    "verify_axiom_queries_count": 139,
+    "trusted_definition_surface": [
+      "DoublingAnagram.anagramCount (DoublingAnagram.Defs)",
+      "DoublingAnagram.box (DoublingAnagram.Chain)",
+      "DoublingAnagram.carryOut (DoublingAnagram.Defs)",
+      "DoublingAnagram.carryOut._proof_1 (DoublingAnagram.Defs)",
+      "DoublingAnagram.chain (DoublingAnagram.Chain)",
+      "DoublingAnagram.chainEnergy (DoublingAnagram.Decay)",
+      "DoublingAnagram.chainEnergy._proof_1 (DoublingAnagram.Decay)",
+      "DoublingAnagram.chordOf (DoublingAnagram.Decay)",
+      "DoublingAnagram.chordSum (DoublingAnagram.Decay)",
+      "DoublingAnagram.chordSumT (DoublingAnagram.Decay)",
+      "DoublingAnagram.chordSumT._proof_1 (DoublingAnagram.Decay)",
+      "DoublingAnagram.corr (DoublingAnagram.Local)",
+      "DoublingAnagram.corr._proof_1 (DoublingAnagram.Local)",
+      "DoublingAnagram.countDiff (DoublingAnagram.Digits)",
+      "DoublingAnagram.countDiff._f (DoublingAnagram.Digits)",
+      "DoublingAnagram.countDiff.match_1 (DoublingAnagram.Digits)",
+      "DoublingAnagram.covMatrix (DoublingAnagram.Defs)",
+      "DoublingAnagram.decayRate (DoublingAnagram.Decay)",
+      "DoublingAnagram.decayRate._proof_1 (DoublingAnagram.Decay)",
+      "DoublingAnagram.diagGauss (DoublingAnagram.Gauss)",
+      "DoublingAnagram.diagGauss._proof_1 (DoublingAnagram.Gauss)",
+      "DoublingAnagram.digitsLen (DoublingAnagram.Digits)",
+      "DoublingAnagram.digitsLen._f (DoublingAnagram.Digits)",
+      "DoublingAnagram.digitsLen.match_1 (DoublingAnagram.Digits)",
+      "DoublingAnagram.ell (DoublingAnagram.Local)",
+      "DoublingAnagram.ell._proof_1 (DoublingAnagram.Local)",
+      "DoublingAnagram.initVec (DoublingAnagram.Chain)",
+      "DoublingAnagram.lam (DoublingAnagram.Local)",
+      "DoublingAnagram.ldlD (DoublingAnagram.Gauss)",
+      "DoublingAnagram.ldlL (DoublingAnagram.Gauss)",
+      "DoublingAnagram.ldlLTr (DoublingAnagram.Gauss)",
+      "DoublingAnagram.ldlY (DoublingAnagram.Gauss)",
+      "DoublingAnagram.limitConstant (DoublingAnagram.Defs)",
+      "DoublingAnagram.limitConstant._proof_1 (DoublingAnagram.Defs)",
+      "DoublingAnagram.limitConstant._proof_2 (DoublingAnagram.Defs)",
+      "DoublingAnagram.limitConstant._proof_3 (DoublingAnagram.Defs)",
+      "DoublingAnagram.limitConstant._proof_4 (DoublingAnagram.Defs)",
+      "DoublingAnagram.limitConstant._proof_5 (DoublingAnagram.Defs)",
+      "DoublingAnagram.outDigit (DoublingAnagram.Defs)",
+      "DoublingAnagram.outDigit._proof_1 (DoublingAnagram.Defs)",
+      "DoublingAnagram.phaseHi (DoublingAnagram.Decay)",
+      "DoublingAnagram.phaseLo (DoublingAnagram.Decay)",
+      "DoublingAnagram.phaseLo._proof_1 (DoublingAnagram.Decay)",
+      "DoublingAnagram.phaseOf (DoublingAnagram.Decay)",
+      "DoublingAnagram.phase_succ._proof_1 (DoublingAnagram.Fourier)",
+      "DoublingAnagram.quadForm (DoublingAnagram.Gauss)",
+      "DoublingAnagram.rate (DoublingAnagram.Decay)",
+      "DoublingAnagram.rate._proof_1 (DoublingAnagram.Decay)",
+      "DoublingAnagram.scaled (DoublingAnagram.Main)",
+      "DoublingAnagram.scaled._proof_1 (DoublingAnagram.Main)",
+      "DoublingAnagram.splitTerm (DoublingAnagram.Fourier)",
+      "DoublingAnagram.splitTerm._proof_1 (DoublingAnagram.Fourier)",
+      "DoublingAnagram.step (DoublingAnagram.Defs)",
+      "DoublingAnagram.sv (DoublingAnagram.Local)",
+      "DoublingAnagram.sv._proof_1 (DoublingAnagram.Local)",
+      "DoublingAnagram.theta (DoublingAnagram.Chain)",
+      "DoublingAnagram.transfer (DoublingAnagram.Chain)",
+      "DoublingAnagram.transfer._proof_1 (DoublingAnagram.Chain)",
+      "DoublingAnagram.vec (DoublingAnagram.Local)"
+    ],
+    "custom_definition_count": 59,
+    "spec_comparator_checked": 8,
+    "spec_comparator_theorems_checked": 2,
+    "spec_comparator_definitions_checked": 6,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "DoublingAnagram.anagramCount_asymptotic": "Filter.Tendsto (fun (k : ℕ) => ↑(DoublingAnagram.anagramCount k) * ↑k ^ (9 / 2) / 10 ^ k) Filter.atTop (nhds DoublingAnagram.limitConstant) ∧ 1.39551 < DoublingAnagram.limitConstant ∧ DoublingAnagram.limitConstant < 1.39552",
+      "DoublingAnagram.covMatrix_det": "DoublingAnagram.covMatrix.det = 8613 / 1600000000000"
+    },
+    "statement_sha256": {
+      "DoublingAnagram.anagramCount_asymptotic": "8b91053c9d24d590c302e3e1e40be3dbc4896dc9e0725e738e53992f1f626abe",
+      "DoublingAnagram.covMatrix_det": "a3eded4477763227a9d7d5047324f5841d1a3a5c12f12aed1386b74f341b1566"
+    },
+    "binders": {
+      "DoublingAnagram.anagramCount_asymptotic": 0,
+      "DoublingAnagram.covMatrix_det": 0
+    },
+    "witness_coverage": {
+      "DoublingAnagram.anagramCount_asymptotic": "inapplicable",
+      "DoublingAnagram.covMatrix_det": "inapplicable"
+    },
+    "nonvacuity": {
+      "DoublingAnagram.anagramCount_asymptotic": "True",
+      "DoublingAnagram.covMatrix_det": "True"
+    },
+    "witnesses": {
+      "DoublingAnagram.anagramCount_asymptotic": [],
+      "DoublingAnagram.covMatrix_det": []
+    },
+    "surface": [
+      "DoublingAnagram.limitConstant",
+      "DoublingAnagram.anagramCount",
+      "DoublingAnagram.covMatrix",
+      "DoublingAnagram.carryOut",
+      "DoublingAnagram.step",
+      "DoublingAnagram.outDigit"
+    ],
+    "domain_model_surface": [
+      "DoublingAnagram.limitConstant",
+      "DoublingAnagram.anagramCount",
+      "DoublingAnagram.covMatrix",
+      "DoublingAnagram.carryOut",
+      "DoublingAnagram.step",
+      "DoublingAnagram.outDigit"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "DoublingAnagram.anagramCount",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "DoublingAnagram.anagramCount_asymptotic",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "DoublingAnagram.carryOut",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "DoublingAnagram.covMatrix",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "DoublingAnagram.covMatrix_det",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "DoublingAnagram.limitConstant",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "DoublingAnagram.limitConstant",
+        "details": [
+          "Real.sqrt"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "DoublingAnagram.outDigit",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DoublingAnagram.covMatrix"
+        ],
+        "name": "DoublingAnagram.Sanity.sanity_covMatrix_pos_offdiag",
+        "statement": "DoublingAnagram.covMatrix 0 1 = -1 / 20"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "DoublingAnagram.anagramCount"
+        ],
+        "name": "DoublingAnagram.Sanity.sanity_anagramCount_neg",
+        "statement": "DoublingAnagram.anagramCount 6 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DoublingAnagram.covMatrix"
+        ],
+        "name": "DoublingAnagram.Sanity.sanity_covMatrix_pos",
+        "statement": "DoublingAnagram.covMatrix 0 0 = 2 / 25"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DoublingAnagram.limitConstant"
+        ],
+        "name": "DoublingAnagram.Sanity.sanity_limitConstant_pos",
+        "statement": "0 < DoublingAnagram.limitConstant"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "DoublingAnagram.limitConstant"
+        ],
+        "name": "DoublingAnagram.Sanity.sanity_limitConstant_neg",
+        "statement": "DoublingAnagram.limitConstant ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "DoublingAnagram.carryOut"
+        ],
+        "name": "DoublingAnagram.Sanity.sanity_carryOut_neg",
+        "statement": "DoublingAnagram.carryOut 4 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "DoublingAnagram.step"
+        ],
+        "name": "DoublingAnagram.Sanity.sanity_step_neg",
+        "statement": "DoublingAnagram.step 0 7 7 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DoublingAnagram.step"
+        ],
+        "name": "DoublingAnagram.Sanity.sanity_step_pos",
+        "statement": "DoublingAnagram.step 1 7 5 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DoublingAnagram.carryOut"
+        ],
+        "name": "DoublingAnagram.Sanity.sanity_carryOut_pos",
+        "statement": "DoublingAnagram.carryOut 7 = 1"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "DoublingAnagram.outDigit"
+        ],
+        "name": "DoublingAnagram.Sanity.sanity_outDigit_neg",
+        "statement": "DoublingAnagram.outDigit 0 7 ≠ 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "DoublingAnagram.covMatrix"
+        ],
+        "name": "DoublingAnagram.Sanity.sanity_covMatrix_neg",
+        "statement": "DoublingAnagram.covMatrix 0 1 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DoublingAnagram.outDigit"
+        ],
+        "name": "DoublingAnagram.Sanity.sanity_outDigit_pos",
+        "statement": "DoublingAnagram.outDigit 1 7 = 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DoublingAnagram.step"
+        ],
+        "name": "DoublingAnagram.Sanity.sanity_step_pos_consumed",
+        "statement": "DoublingAnagram.step 0 7 7 = -1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DoublingAnagram.anagramCount"
+        ],
+        "name": "DoublingAnagram.Sanity.sanity_anagramCount_pos",
+        "statement": "DoublingAnagram.anagramCount 1 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DoublingAnagram.anagramCount"
+        ],
+        "name": "DoublingAnagram.Sanity.sanity_anagramCount_pos_six",
+        "statement": "0 < DoublingAnagram.anagramCount 6"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "DoublingAnagram.Sanity.sanity_anagramCount_pos",
+        "DoublingAnagram.Sanity.sanity_anagramCount_pos_six",
+        "DoublingAnagram.Sanity.sanity_carryOut_pos",
+        "DoublingAnagram.Sanity.sanity_covMatrix_pos",
+        "DoublingAnagram.Sanity.sanity_covMatrix_pos_offdiag",
+        "DoublingAnagram.Sanity.sanity_limitConstant_pos",
+        "DoublingAnagram.Sanity.sanity_outDigit_pos",
+        "DoublingAnagram.Sanity.sanity_step_pos",
+        "DoublingAnagram.Sanity.sanity_step_pos_consumed"
+      ],
+      "negative": [
+        "DoublingAnagram.Sanity.sanity_anagramCount_neg",
+        "DoublingAnagram.Sanity.sanity_carryOut_neg",
+        "DoublingAnagram.Sanity.sanity_covMatrix_neg",
+        "DoublingAnagram.Sanity.sanity_limitConstant_neg",
+        "DoublingAnagram.Sanity.sanity_outDigit_neg",
+        "DoublingAnagram.Sanity.sanity_step_neg"
+      ]
+    }
+  }
+}
