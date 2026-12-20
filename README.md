@@ -18,7 +18,7 @@ In base $10$, let $A(k)$ be the number of $k$-digit integers $n$ (nonzero leadin
    The same theorem gives $1.39551 < C < 1.39552$. This covers base $10$ and the multiplier $2$ only, and no rate of convergence is claimed.
 2. **Covariance determinant (`covMatrix_det`, `C2`).** The long-run covariance matrix $\Sigma = \Gamma_0 + \Gamma_1 + \Gamma_1^{\mathsf T}$ of the digit-count difference per position of the doubling carry chain (a rational $9 \times 9$ matrix) has $\det \Sigma = 8613 / 1600000000000$, the reciprocal of the number under the square root in $C$.
 
-The proof writes $A(k + 1)$ as an integral over $[-\pi, \pi]^9$ of the first coordinate of a product of $2 \times 2$ carry-transfer operators, bounds that coordinate by a Gaussian on the whole box, proves a local limit for it at scale $k^{-1/2}$, and evaluates the resulting Gaussian integral through an explicit rational $LDL^{\mathsf T}$ factorization of $\Sigma$.
+The proof writes the normalized count $A(k + 1) / 10^{k+1}$ as $(2\pi)^{-9}$ times the integral over $[-\pi, \pi]^9$ of the first coordinate obtained by applying $k$ copies of a $2 \times 2$ carry-transfer operator to the leading-digit vector (equivalently, $A(k + 1)$ equals $10^{k+1}/(2\pi)^9$ times that integral), bounds that coordinate by a Gaussian on the whole box, proves a local limit for it at scale $k^{-1/2}$, and evaluates the resulting Gaussian integral through an explicit rational $LDL^{\mathsf T}$ factorization of $\Sigma$.
 
 ## Compared Theorems (`comparator.json`)
 
