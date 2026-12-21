@@ -18,12 +18,12 @@ sources:
   - title: "An Asymptotic Count for Decimal Doubling Anagrams"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/doubling-anagram-count-law-a-k-1-39551-10-k-k-9"
+    id: "https://doi.org/10.5281/zenodo.25469487"
     type: paper
-    location: "https://mathdiscoveries.org/results/doubling-anagram-count-law-a-k-1-39551-10-k-k-9"
+    location: "https://doi.org/10.5281/zenodo.25469487"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion research finding. Pure-kernel Lean 4.35 proves 2 of 2 compared theorems (C0 and C2) unconditionally with zero external Lean barriers. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion research finding. Pure-kernel Lean 4.35 proves 2 of 2 compared theorems (C0 and C2) unconditionally with zero external Lean barriers. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/doubling-anagram-count-law-a-k-1-39551-10-k-k-9."
   - title: "Numbers k such that k and 2*k are anagrams."
     type: other
     id: "https://oeis.org/A023086"
